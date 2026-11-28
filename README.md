@@ -63,7 +63,7 @@ Para trabajar con los módulos y ejercicios de este repositorio, generalmente se
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/tu-usuario/algorithm-architects.git
+   git clone https://github.com/RomaStars/Algorithm-Architects.git
    cd algorithm-architects
    ```
 
@@ -78,17 +78,6 @@ Para trabajar con los módulos y ejercicios de este repositorio, generalmente se
 
 ---
 
-## 🤝 Contribución
-
-Las contribuciones que enriquezcan este espacio educativo e informativo son siempre bienintencionadas y bienvenidas.
-
-1. Realiza un **Fork** de este proyecto.
-2. Crea una rama para tu función o corrección (`git checkout -b feature/nueva-documentacion`).
-3. Confirma tus cambios (`git commit -m 'Add: documentación sobre parsers LL(1)'`).
-4. Haz Push a la rama (`git push origin feature/nueva-documentacion`).
-5. Abre un **Pull Request**.
-
----
 
 <div align="center">
 
