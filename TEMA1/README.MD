@@ -19,6 +19,8 @@ Este repositorio contiene los entregables del **Tema 1**, estructurados en dos c
 
 ```text
 TEMA 1/
+├── Diapositivas.pdf
+├── Enlace_de_Defensa.txt
 ├── Informe Algorithm Architects.pdf # Informe técnico completo en formato PDF
 ├── modulo1_parser.py                # Módulo 1: Analizador Léxico-Sintáctico (Lexer/Parser)
 ├── modulo2_stock.py                 # Módulo 2: Subsistema Transaccional (AGREGAR / ENTREGAR)
