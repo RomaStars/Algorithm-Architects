@@ -90,7 +90,7 @@ El documento [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.m
 ## 📄 Documentos de Investigación (`docs/`)
 
 1. [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.md) — **Integrante 1** *(Disponible)*
-2. `02_estudio_morfosintactico.md` — **Integrante 3** *(Pendiente por integrar)*
+2. [02_estudio_morfosintactico.md](02_estudio_morfosintactico.md) — **Integrante 3** *(Disponible)*
 3. `03_especificacion_dsl.md` — **Integrante 4** *(Pendiente por integrar)*
 4. `informe_investigacion.pdf` — **Integrante 1** *(Exportación final consolidada en formato APA una vez integradas las secciones de todos los integrantes)*
 
@@ -100,5 +100,5 @@ El documento [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.m
 
 * **Alexander Fernández** — C.I: 30.746.888 *(Integrante 1: Paradigmas, Marco Teórico, Redacción Central y Normas APA)*
 * **Erick Sumoza** — C.I: 26.262.467
-* **Machalaxk Franco** — C.I: 30.365.867
+* **Machalaxk Franco** — C.I: 30.365.867 *(Integrante 3: Análisis Morfosintáctico, Estudio Léxico y Discusión Técnica)*
 * **Joan Rodríguez** — C.I: 31.058.697
