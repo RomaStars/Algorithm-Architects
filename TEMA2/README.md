@@ -47,11 +47,9 @@ TEMA2/
 │   └── resultados/
 │       ├── hardware_specs.txt
 │       └── tabla_comparativa.md
-└── actividad_3_dsl/
-    ├── especificaciones/
-    │   ├── reglas_lexicas_tokens.md
-    │   └── gramatica_sintaxis.md
-    └── programas_ejemplo/
+└── Actividad 3 DSL/
+    ├── README.md/
+    └── Programas/
         ├── escenario_a_evasion.dsl
         └── escenario_b_entrega.dsl
 ```
