@@ -48,7 +48,7 @@ TEMA2/
 │       ├── hardware_specs.txt
 │       └── tabla_comparativa.md
 └── Actividad 3 DSL/
-    ├── README.md/
+    ├── README.md
     └── Programas/
         ├── escenario_a_evasion.dsl
         └── escenario_b_entrega.dsl
@@ -88,15 +88,35 @@ El documento [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.m
 ## 📄 Documentos de Investigación (`docs/`)
 
 1. [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.md) — **Integrante 1** *(Disponible)*
-2. [02_estudio_morfosintactico.md](02_estudio_morfosintactico.md) — **Integrante 3** *(Disponible)*
-3. `03_especificacion_dsl.md` — **Integrante 4** *(Pendiente por integrar)*
-4. `informe_investigacion.pdf` — **Integrante 1** *(Exportación final consolidada en formato APA una vez integradas las secciones de todos los integrantes)*
+2. [02_estudio_morfosintactico.md](docs/02_estudio_morfosintactico.md) — **Integrante 3** *(Disponible)*
+3. [03_especificacion_dsl.md](docs/03_especificacion_dsl.md) — **Integrante 4** *(Disponible — DSL **DRONEX**, ver también [Actividad 3 DSL/README.md](Actividad%203%20DSL/README.md))*
+4. [informe_investigacion.pdf](docs/informe_investigacion.pdf) — **Integrante 1** *(Disponible — Consolidado en formato APA con Actividades I, II-Morfosintaxis y III; pendiente únicamente integrar resultados empíricos de Benchmarking del Integrante 2)*
+
+---
+
+## ✅ Control de Actividades Realizadas
+
+### Integrante 1 — Alexander Fernández (Marco Teórico, Paradigmas, Redacción Central y Normas APA)
+* `[x]` Elaborar el marco teórico, matriz descriptiva y convergencia multiparadigma en [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.md) (Actividad I completa).
+* `[x]` Redactar Resumen Académico (≤ 300 palabras), Introducción, Conclusiones y Referencias Bibliográficas en formato APA 7ma edición.
+* `[x]` Consolidar y exportar [informe_investigacion.pdf](docs/informe_investigacion.pdf) usando la plantilla `Informe.docx`, integrando las secciones de los Integrantes 1, 3 y 4.
+* `[x]` Documentar fundamento conceptual y actualizar el control de entregables en [README.md](README.md).
+* `[ ]` Incorporar los resultados empíricos finales de Benchmarking del Integrante 2 en la edición final de `informe_investigacion.pdf`.
+
+### Integrante 2 — Joan Rodríguez (Benchmarking y Entorno Práctico de Lenguajes)
+* `[ ]` Implementar el algoritmo de procesamiento intensivo, pruebas de rendimiento (ms / MB), especificaciones de hardware y guía de ejecución en `actividad_2_benchmarking/` y `README.md`.
+
+### Integrante 3 — Machalaxk Franco (Análisis Morfosintáctico y Discusión Técnica)
+* `[x]` Elaborar análisis morfológico/léxico, gramáticas EBNF, código comparativo (R, Python, Rust, Mojo), discusión técnica y referencias en [02_estudio_morfosintactico.md](docs/02_estudio_morfosintactico.md).
+
+### Integrante 4 — Erick Sumoza (Arquitecto del DSL DRONEX)
+* `[x]` Especificar alfabeto, catálogo de tokens, gramática BNF y escenarios operativos A y B del DSL **DRONEX** en [03_especificacion_dsl.md](docs/03_especificacion_dsl.md), [Actividad 3 DSL/README.md](Actividad%203%20DSL/README.md), [escenario_a_evasion.dsl](Actividad%203%20DSL/Programas/escenario_a_evasion.dsl) y [escenario_b_entrega.dsl](Actividad%203%20DSL/Programas/escenario_b_entrega.dsl).
 
 ---
 
 ## ✒️ Autores (Algorithm Architects)
 
-* **Alexander Fernández** — C.I: 30.746.888 *(Integrante 1: Paradigmas, Marco Teórico, Redacción Central y Normas APA)*
-* **Erick Sumoza** — C.I: 26.262.467
+* **Alexander Fernández** — C.I: 30.746.888 *(Integrante 1: Paradigmas, Marco Teórico, Redacción Central, Normas APA e Informe Consolidado)*
+* **Erick Sumoza** — C.I: 26.262.467 *(Integrante 4: Arquitecto del DSL DRONEX y Escenarios Operativos A y B)*
 * **Machalaxk Franco** — C.I: 30.365.867 *(Integrante 3: Análisis Morfosintáctico, Estudio Léxico y Discusión Técnica)*
-* **Joan Rodríguez** — C.I: 31.058.697
+* **Joan Rodríguez** — C.I: 31.058.697 *(Integrante 2: Benchmarking y Entorno Práctico de Lenguajes — Pendiente por integrar)*
