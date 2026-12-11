@@ -143,7 +143,7 @@ Conteo y clasificación determinista de números primos por división de prueba 
 
 Clona el repositorio y accede al directorio del proyecto:
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/RomaStars/Algorithm-Architects.git
 cd Algorithm-Architects/TEMA2
 ```
 
