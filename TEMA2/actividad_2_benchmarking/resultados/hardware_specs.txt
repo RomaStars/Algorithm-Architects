@@ -1,0 +1,87 @@
+================================================================================
+ESPECIFICACIONES DEL ENTORNO DE BENCHMARKING - TEMA 2 (ACTIVIDAD II)
+Lenguajes y Compiladores (UNEG, 2026-II) - Integrante 2: Joan Rodríguez
+================================================================================
+
+1. ENTORNO DE EJECUCIÓN UNIFICADO
+--------------------------------------------------------------------------------
+Plataforma       : Google Colaboratory (contenedor Linux x86_64 gestionado)
+Sistema Operativo: Ubuntu 24.04.5 LTS
+Kernel           : Linux e46346365fc6 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 GNU/Linux
+Arquitectura     : x86_64
+
+2. ESPECIFICACIONES DE HARDWARE ASIGNADO
+--------------------------------------------------------------------------------
+Procesador (CPU) : Intel(R) Xeon(R) CPU @ 2.20GHz
+Núcleos / Hilos  : 1 núcleo físico / 2 hilos lógicos (2 vCPUs, 2 threads/core)
+Topología NUMA   : NUMA node0 CPU(s): 0,1
+Memoria RAM Total: 12 GiB (11 GiB disponibles al iniciar las pruebas)
+
+Nota metodológica: los 4 lenguajes (R, Python, Rust y Mojo) fueron compilados y
+ejecutados de forma secuencial dentro exactamente de la misma instancia Linux
+x86_64 para garantizar paridad de sistema operativo, planificador de procesos y
+métrica de memoria (Max RSS de GNU time).
+
+3. VERSIONES EXACTAS DE INTÉRPRETES Y COMPILADORES
+--------------------------------------------------------------------------------
+R      : Rscript (R) version 4.6.2 (2026-10-29)
+Python : Python 3.13.18
+Rust   : rustc 1.100.1 (20ddd0171 2026-11-25) | cargo 1.100.1 (3acc79c0c 2026-11-05)
+Mojo   : Mojo 1.2.0 (2016d0cd)
+
+4. ALGORITMO Y PARÁMETRO DE ENTRADA
+--------------------------------------------------------------------------------
+Algoritmo : Conteo y clasificación de números primos por división de prueba
+            con detección de primos gemelos y checksum modular (MOD = 1000000007).
+Entrada N : 800000 (pasada por línea de comandos en tiempo de ejecución para
+            evitar evaluación constante en tiempo de compilación).
+
+Salida verificada (idéntica en los 4 lenguajes):
+  limite: 800000
+  primos_encontrados: 63951
+  pares_gemelos: 6766
+  checksum: 907243477
+
+5. COMANDOS EXACTOS DE COMPILACIÓN Y EJECUCIÓN
+--------------------------------------------------------------------------------
+[R - Interpretado]
+  Compilación : No aplica
+  Ejecución   : /usr/bin/time -v Rscript r/benchmark.R 800000
+
+[Python - Interpretado a bytecode (CPython)]
+  Compilación : No aplica (bytecode generado por CPython en ejecución)
+  Ejecución   : /usr/bin/time -v python3 python/benchmark.py 800000
+
+[Rust - Compilado AOT a código máquina nativo (LLVM)]
+  Perfil Cargo: [profile.release] opt-level = 3, lto = true, codegen-units = 1
+  Compilación : cargo build --release
+  Ejecución   : /usr/bin/time -v rust/target/release/benchmark_primos 800000
+
+[Mojo - Compilado AOT a código máquina nativo (MLIR + LLVM)]
+  Compilación : mojo build benchmark.mojo -o benchmark_mojo
+  Ejecución   : /usr/bin/time -v mojo/benchmark_mojo 800000
+
+6. PROTOCOLO DE MEDICIÓN Y RESULTADOS CRUDOS
+--------------------------------------------------------------------------------
+Protocolo : 1 corrida previa de calentamiento (warm-up) descartada + 5 corridas
+            medidas por lenguaje.
+Tiempo    : Tiempo de pared en milisegundos (time.perf_counter_ns() en Python).
+Memoria   : Consumo pico de memoria residente (Maximum resident set size de
+            GNU /usr/bin/time -v, convertido de KiB a MiB dividiendo entre 1024).
+
+Corridas registradas (5 ejecuciones válidas):
+  R      | Promedio: 8972.47 ms | Desv. Est.: 1131.46 ms | Pico RSS: 75.39 MB (Prom. RSS: 75.13 MB)
+           Tiempos (ms): [10059.95, 8033.51, 9163.93, 10019.47, 7585.50]
+           Max RSS (MB): [75.39, 75.01, 75.14, 75.01, 75.13]
+
+  Python | Promedio: 3601.23 ms | Desv. Est.: 771.34 ms  | Pico RSS: 10.62 MB (Prom. RSS: 10.57 MB)
+           Tiempos (ms): [3216.45, 3239.19, 3314.79, 4979.51, 3256.22]
+           Max RSS (MB): [10.62, 10.50, 10.62, 10.50, 10.62]
+
+  Mojo   | Promedio: 110.31 ms  | Desv. Est.: 7.15 ms    | Pico RSS: 8.88 MB  (Prom. RSS: 8.88 MB)
+           Tiempos (ms): [108.67, 122.99, 106.05, 106.52, 107.35]
+           Max RSS (MB): [8.88, 8.88, 8.88, 8.88, 8.88]
+
+  Rust   | Promedio: 84.70 ms   | Desv. Est.: 0.88 ms    | Pico RSS: 1.88 MB  (Prom. RSS: 1.75 MB)
+           Tiempos (ms): [84.61, 83.93, 85.84, 85.33, 83.80]
+           Max RSS (MB): [1.75, 1.88, 1.75, 1.62, 1.75]
