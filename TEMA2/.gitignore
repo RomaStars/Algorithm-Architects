@@ -1,6 +1,6 @@
 # binarios compilados y artefactos de compilacion
-actividad_2_benchmarking/rust/target/
-actividad_2_benchmarking/mojo/benchmark_mojo
+Actividad 2 Benchmarking/rust/target/
+Actividad 2 Benchmarking/mojo/benchmark_mojo
 *.exe
 *.out
 *.o

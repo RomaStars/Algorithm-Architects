@@ -1,172 +1,201 @@
-# Tema 2: Los Lenguajes de Programación — Paradigmas, Propósito, Estructuras Morfosintácticas y DSL
+# 🚀 Tema II: Paradigmas de Programación, Análisis Morfosintáctico, Benchmarking y Diseño de DSL (`DRONEX`)
 
-**Asignatura:** Lenguajes y Compiladores (2026-II — Sección 01)  
-**Institución:** Universidad Nacional Experimental de Guayana (UNEG) — Vicerrectorado Académico  
-**Carrera:** Ingeniería en Informática  
-**Profesor:** Msc. Félix Márquez (`fmarquez@e.uneg.edu.ve`)  
-**Grupo:** Algorithm Architects  
+[![UNEG](https://img.shields.io/badge/Universidad-UNEG-1B365D?style=for-the-badge)](https://www.uneg.edu.ve/)
+[![Carrera](https://img.shields.io/badge/Carrera-Ingenier%C3%ADa%20en%20Inform%C3%A1tica-2B6CB0?style=for-the-badge)]()
+[![Asignatura](https://img.shields.io/badge/Asignatura-Lenguajes%20y%20Compiladores-2C7A7B?style=for-the-badge)]()
+[![Equipo](https://img.shields.io/badge/Equipo-Algorithm%20Architects-4A5568?style=for-the-badge)]()
 
----
-
-## 📋 Descripción del Proyecto
-
-Este directorio contiene los entregables de la **Asignación II (Tema 2: Los lenguajes de programación)**, orientada a analizar los lenguajes de programación como artefactos formales de ingeniería de software cuyas decisiones morfológicas, léxicas, sintácticas y paradigmáticas determinan directamente el desempeño y la confiabilidad de los sistemas.
-
-El proyecto se organiza en tres actividades fundamentales:
-
-1. **Actividad I — Matriz Descriptiva y Análisis Paradigmático (Integrante 1):** Estudio crítico de los paradigmas clásicos y emergentes (*Imperativo/Estructural*, *Orientado a Objetos*, *Funcional*, *Lógico/Declarativo* y *Concurrente/Basado en Actores*), sus implicaciones sobre el compilador/runtime y el fenómeno contemporáneo de la convergencia multiparadigma.
-2. **Actividad II — Estudio Morfosintáctico y Benchmarking en Procesamiento Intensivo (Integrantes 2 y 3):** Comparación léxica, sintáctica y empírica (tiempo de ejecución en `ms` y consumo pico de memoria en `MB`) de un mismo algoritmo de cómputo intensivo implementado en **R**, **Python**, **Rust** y **Mojo**.
-3. **Actividad III — Diseño de un DSL para Sistemas Ciberfísicos de Vuelo y Control de Drones (Integrante 4):** Especificación formal del alfabeto, reglas léxicas, palabras clave operacionales, gramática y dos programas completos de misión (Evasión Dinámica/Batería Crítica y Misión de Entrega en Entorno Variable).
+Repositorio oficial del proyecto de investigación y desarrollo práctico correspondiente al **Tema II (Los Lenguajes de Programación)** de la asignatura **Lenguajes y Compiladores** (Secciones 1 y 3, Período 2026-II) de la **Universidad Nacional Experimental de Guayana (UNEG)**.
 
 ---
 
-## 📁 Estructura del Repositorio (`TEMA2`)
+## 📋 Tabla de Contenidos
+1. [Descripción General del Proyecto](#-descripción-general-del-proyecto)
+2. [Equipo de Desarrollo (Algorithm Architects)](#-equipo-de-desarrollo-algorithm-architects)
+3. [Estructura del Repositorio](#-estructura-del-repositorio)
+4. [Actividad I: Matriz Descriptiva y Convergencia Multiparadigma](#-actividad-i-matriz-descriptiva-y-convergencia-multiparadigma)
+5. [Actividad II: Análisis Morfosintáctico y Benchmarking Empírico](#-actividad-ii-análisis-morfosintáctico-y-benchmarking-empírico)
+6. [Actividad III: Diseño del DSL `DRONEX` (Control Autónomo de Drones)](#-actividad-iii-diseño-del-dsl-dronex-control-autónomo-de-drones)
+7. [Guía de Instalación, Compilación y Reproducción](#-guía-de-instalación-compilación-y-reproducción)
+8. [Referencias Bibliográficas](#-referencias-bibliográficas)
+
+---
+
+## 📖 Descripción General del Proyecto
+
+Desde la óptica de la ingeniería de compiladores, un lenguaje de programación no es simplemente una herramienta sintáctica estática, sino un producto de software cuya arquitectura léxica, morfológica y sintáctica condiciona directamente su expresividad, seguridad operacional y desempeño computacional.
+
+Este repositorio consolida los artefactos teóricos, experimentales y de diseño lingüístico desarrollados en tres grandes ejes:
+* **Estudio Paradigmático:** Comparativa crítica de los paradigmas imperativo, orientado a objetos, funcional, lógico/declarativo y concurrente basado en actores, junto con el fenómeno de convergencia multiparadigma.
+* **Análisis Morfosintáctico y Benchmarking:** Evaluación formal (niveles léxico y sintáctico) y medición empírica de rendimiento y memoria pico sobre una carga intensiva de CPU ($N = 800.000$) comparando entornos interpretados (**R 4.6.2**, **Python 3.13.18**) frente a compilación anticipada nativa sobre LLVM/MLIR (**Rust 1.100.1**, **Mojo 1.2.0**).
+* **Ingeniería de Lenguajes de Dominio Específico (DSL):** Especificación léxica, gramática libre de contexto (BNF) y programas operativos para **DRONEX**, un DSL orientado a sistemas ciberfísicos de vuelo autónomo de drones.
+
+---
+
+## 👥 Equipo de Desarrollo (`Algorithm Architects`)
+
+* **Docente:** MSc. Ing. Félix Márquez (`fmarquez@e.uneg.edu.ve`)
+* **Institución:** Universidad Nacional Experimental de Guayana (UNEG) — Vicerrectorado Académico, Coordinación de Ingeniería en Informática.
+
+| Integrante | Rol en el Proyecto | Responsabilidad Principal |
+| :--- | :--- | :--- |
+| **Alexander Fernández** | Coordinador Teórico & Documentación APA | Matriz de paradigmas (Actividad I), consolidación del informe final PDF y normalización APA. |
+| **Joan Rodríguez** | Ingeniero de Benchmarking & Sistemas | Implementación en R, Python, Rust y Mojo; entorno controlado Linux y pruebas de rendimiento. |
+| **Machalaxk Franco** | Analista Morfosintáctico | Estudio léxico (tokens, indentación, tipado), gramáticas EBNF/AST y discusión técnica. |
+| **Erick Sumoza** | Arquitecto del Lenguaje DSL (`DRONEX`) | Especificación léxica/BNF de `DRONEX`, validador léxico y programas de escenarios operativos A y B. |
+
+---
+
+## 📂 Estructura del Repositorio
 
 ```text
 TEMA2/
-├── README.md                          # Documentación conceptual y guía de reproducción (Integrantes 1 y 2)
-├── docs/
-│   ├── informe_investigacion.pdf      # Informe final consolidado en formato APA (Integrante 1)
-│   ├── 01_marco_teorico_paradigmas.md # Resumen, Introducción, Actividad I, Conclusiones y APA (Integrante 1)
-│   ├── 02_estudio_morfosintactico.md  # Análisis léxico, sintáctico y discusión técnica (Integrante 3)
-│   └── 03_especificacion_dsl.md       # Especificación formal del DSL de drones (Integrante 4)
-├── actividad_2_benchmarking/
-│   ├── r/
-│   │   ├── benchmark.R
-│   │   └── README.md
-│   ├── python/
-│   │   ├── benchmark.py
-│   │   └── README.md
-│   ├── rust/
-│   │   ├── Cargo.toml
-│   │   ├── src/main.rs
-│   │   └── README.md
+├── Actividad 2 Benchmarking/
 │   ├── mojo/
-│   │   ├── benchmark.mojo
-│   │   └── README.md
+│   │   ├── benchmark.mojo                 # Implementación nativa en Mojo 1.2.0 (MLIR + LLVM)
+│   │   └── README.md                      # Instrucciones de compilación y ejecución en Mojo
+│   ├── python/
+│   │   ├── benchmark.py                   # Implementación en Python 3.13.18 (CPython)
+│   │   └── README.md                      # Instrucciones de ejecución en Python
+│   ├── r/
+│   │   ├── benchmark.R                    # Implementación en GNU R 4.6.2 (literales enteros L)
+│   │   └── README.md                      # Instrucciones de ejecución con Rscript
+│   ├── rust/
+│   │   ├── src/
+│   │   │   └── main.rs                    # Implementación en Rust 1.100.1 (LLVM release + LTO)
+│   │   ├── Cargo.toml                     # Configuración de paquete y perfil de optimización O3
+│   │   └── README.md                      # Instrucciones de compilación con Cargo
 │   └── resultados/
-│       ├── hardware_specs.txt
-│       └── tabla_comparativa.md
-└── Actividad 3 DSL/
-    ├── README.md
-    └── Programas/
-        ├── escenario_a_evasion.dsl
-        └── escenario_b_entrega.dsl
+│       ├── hardware_specs.txt             # Especificaciones del entorno unificado Ubuntu/Colab
+│       └── tabla_comparativa.md           # Métricas empíricas, desviación estándar y análisis
+│
+├── Actividad 3 DSL/
+│   ├── Especificaciones/
+│   │   ├── reglas_lexicas_tokens.md       # Alfabeto, reglas de desambiguación y tabla de tokens
+│   │   └── gramatica_sintaxis.md          # Gramática formal BNF/EBNF y precedencia de operadores
+│   ├── Programas/
+│   │   ├── escenario_a_evasion.dsl        # Misión de patrulla con evasión y batería crítica (RTL)
+│   │   └── escenario_b_entrega.dsl        # Misión de entrega con pre-chequeo y plan alternativo
+│   ├── README.md                          # Documentación técnica del DSL DRONEX
+│
+├── Informe Tema II Algorithm Architects.pdf # Documento final de investigación (Normas APA)
+├── Enlace_de_Defensa.txt                  # Enlaces a las defensas técnicas individuales (Fase II)
+├── .gitignore                             # Exclusión de binarios compilados y temporales
+└── README.md                              # Documentación principal del repositorio (este archivo)
 ```
 
 ---
 
-## 🧠 Fundamento Conceptual (Actividad I — Integrante 1)
+## 🧠 Actividad I: Matriz Descriptiva y Convergencia Multiparadigma
 
-El documento [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.md) desarrolla la base teórica de la investigación:
-
-* **Niveles de análisis formal:** Delimitación entre el nivel *morfológico* (reglas de lexemas y AFD sobre lenguajes regulares tipo 3), *léxico* (tokenización determinista frente a tokenización estadística de LLMs), *sintáctico* (gramáticas independientes del contexto tipo 2 y autómata a pila/AST) y *semántico* (tabla de símbolos y gramáticas de atributos), apoyado en Alfonseca Moreno et al. (2006).
-* **Taxonomía y matriz de paradigmas:**
-  * **Imperativo / Estructural:** Estado explícito mutable en memoria, secuenciación determinista y efectos secundarios frente al análisis de flujo de datos y alias en el compilador.
-  * **Orientado a Objetos (POO):** Encapsulamiento de estado y comportamiento, polimorfismo (*vtables* vs. genéricos) y contraste arquitectónico entre **herencia** y **composición**.
-  * **Funcional:** Inmutabilidad, funciones como ciudadanos de primer orden, transparencia referencial, evaluación perezosa (*lazy evaluation*) y aislamiento de efectos colaterales.
-  * **Lógico / Declarativo:** Relaciones simbólicas, unificación bidireccional, resolución SLD de cláusulas de Horn y abstracción total del flujo de control ($Algoritmo = L\acute{o}gica + Control$).
-  * **Concurrente / Basado en Actores:** Paso de mensajes asíncronos, aislamiento estricto de estado (*shared-nothing*) y prevención de condiciones de carrera desde el diseño del lenguaje.
-* **Convergencia multiparadigma:** Análisis de cómo **R**, **Python**, **Rust** y **Mojo** integran características funcionales, orientadas a objetos, imperativas y de seguridad concurrente en arquitecturas modernas.
-* **Referencias normalizadas:** Bibliografía técnica y académica verificada en formato **APA 7ma edición** con enlaces directos, incluyendo el texto guía [compiladores-e-interpretes-teoria-y-practica.pdf](compiladores-e-interpretes-teoria-y-practica.pdf) (Alfonseca Moreno et al., 2006).
+Se analizaron cinco paradigmas fundamentales bajo seis ejes arquitectónicos (modelo computacional, gestión de estado/memoria, flujo de control, mecanismos de abstracción, implicaciones en el compilador/*runtime* y riesgos):
+1. **Imperativo / Estructural:** Abstracción directa de Von Neumann, mutabilidad *in-place*, Grafos de Flujo de Control (CFG) y optimización SSA frente a problemas de *aliasing*.
+2. **Orientado a Objetos (POO):** Encapsulamiento, enlace dinámico mediante *vtables* (C++) o resolución en VM (Java/Python), y composición frente a herencia.
+3. **Funcional:** Cálculo $\lambda$, inmutabilidad, estructuras persistentes, transparencia referencial y evaluación perezosa (*thunks*).
+4. **Lógico / Declarativo:** Resolución SLD sobre cláusulas de Horn, unificación bidireccional y ejecución sobre la Máquina Abstracta de Warren (WAM).
+5. **Concurrente / Basado en Actores:** Modelo *shared-nothing* con paso de mensajes asíncronos y mitigación estática de *data races* (como el modelo de *ownership* en Rust).
 
 ---
 
-## 💻 Entornos, Compilación y Ejecución de Benchmarking (Actividad II — Integrante 2)
+## ⚡ Actividad II: Análisis Morfosintáctico y Benchmarking Empírico
 
-### Algoritmo seleccionado y verificación de equivalencia
-Se implementó el algoritmo determinista **conteo y clasificación de números primos por división de prueba con checksum modular** (`MOD = 1000000007`) para `N = 800000` (pasado como argumento por línea de comandos para impedir *constant folding*). Las cuatro implementaciones comparten exactamente la misma lógica escalar sin librerías externas en C/NumPy e incluyen explícitamente **4 subprogramas** (`es_primo`, `calcular_peso_primo`, `ejecutar_benchmark`, `main`), **bucles** (`for` y `while`) y **condicionales** (`if / else if (elif) / else`), produciendo una salida **idéntica** en los cuatro lenguajes:
+### Algoritmo Evaluado
+Conteo y clasificación determinista de números primos por división de prueba en el rango $[2, N]$ con $N = 800.000$, acoplado a la detección de pares de primos gemelos y cálculo de checksum modular ($\bmod\ 1.000.000.007$) usando exclusivamente aritmética escalar entera y control de flujo nativo.
 
-```text
-limite: 800000
-primos_encontrados: 63951
-pares_gemelos: 6766
-checksum: 907243477
-```
+* **Salida determinista verificada en los 4 entornos:**
+  * Primos encontrados: `63.951`
+  * Pares gemelos: `6.766`
+  * Checksum modular: `907243477`
 
-### Entorno unificado de pruebas y versiones
-Para garantizar paridad metodológica en milisegundos y consumo pico de memoria (*Max RSS* con `/usr/bin/time -v`), los cuatro lenguajes se compilaron y ejecutaron secuencialmente en el mismo entorno Linux (`Ubuntu 24.04.5 LTS`, kernel `6.6.159+ x86_64`, `Intel Xeon @ 2.20 GHz`, 1 núcleo / 2 hilos, `12 GiB` RAM — ver [hardware_specs.txt](actividad_2_benchmarking/resultados/hardware_specs.txt)):
+### Entorno Controlado de Pruebas
+* **Sistema Operativo:** Ubuntu 24.04.5 LTS (`Linux 6.6.159+ x86_64`, instancia unificada Google Colab)
+* **CPU:** Intel(R) Xeon(R) CPU @ 2.20 GHz (1 núcleo físico / 2 vCPUs)
+* **Memoria RAM:** 12 GiB total
+* **Protocolo:** 1 corrida de calentamiento (*warm-up*) descartada + 5 corridas válidas medidas con `time.perf_counter_ns()` y `/usr/bin/time -v` (Max RSS).
 
-* **R:** `Rscript (R) version 4.6.2 (2026-10-29)`
-* **Python:** `Python 3.13.18` (CPython)
-* **Rust:** `rustc 1.100.1` / `cargo 1.100.1` (LLVM)
-* **Mojo:** `Mojo 1.2.0 (2016d0cd)` (MLIR + LLVM)
+### Resultados Empíricos ($N = 800.000$)
 
-### Instalación, compilación y ejecución reproducible (Ubuntu / Linux / WSL2 / Google Colab)
+| Lenguaje | Versión | Paradigma Dominante | Mecanismo de Traducción / Ejecución | Tiempo Promedio (ms) | Desv. Estándar $\sigma$ (ms) | Memoria Pico RSS (MB) | Aceleración vs. R |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Rust** | `1.100.1` | Sistemas / Multiparadigma | Compilado AOT nativo (`LLVM`, `-O3`, `LTO`) | **84,70** | 0,88 | **1,88** | **105,93×** |
+| **Mojo** | `1.2.0` | Sistemas / IA / Multiparadigma | Compilado AOT nativo (`MLIR + LLVM`) | **110,31** | 7,15 | **8,88** | **81,34×** |
+| **Python** | `3.13.18` | Multiparadigma (OO, Imperativo, Func.) | Bytecode e interpretación en VM (`CPython` + GIL) | **3.601,23** | 771,34 | **10,62** | **2,49×** |
+| **R** | `4.6.2` | Funcional / Imperativo / Vectorial | Interpretado con bytecode interno (`GNU R`) | **8.972,47** | 1.131,46 | **75,39** | **1,00×** |
 
+> **Hallazgo clave:** Python y Mojo comparten la misma arquitectura léxico-sintáctica basada en indentación significativa (`INDENT`/`DEDENT`), pero Mojo logra una aceleración de **32,65×** sobre CPython al reemplazar el tipado dinámico de objetos `PyObject` en el *heap* y el GIL por tipos de valor estáticos (`Int`) y evaluación en compilación (`comptime`).
+
+---
+
+## 🚁 Actividad III: Diseño del DSL `DRONEX` (Control Autónomo de Drones)
+
+**DRONEX** es un Lenguaje de Dominio Específico (DSL) imperativo-reactivo diseñado para la supervisión autónoma e Interfaz Hombre-Máquina (HMI) de vehículos aéreos no tripulados (UAV), abstrayendo cinco subsistemas del *flight controller*: propulsión BLDC, navegación IMU/GNSS/LiDAR, telemetría de batería LiPo, sensores de proximidad y carga útil.
+
+### Características Formales
+* **Análisis Léxico:** Alfabeto ASCII, descarte de comentarios (`//` y `/* ... */`), desambiguación por *maximal munch* y prioridad de palabras reservadas/primitivas sobre identificadores (`[a-zA-Z_][a-zA-Z0-9_]*`).
+* **Gramática Libre de Contexto (BNF):** Bloques estructurados mediante `mision <ID> { ... }`, condicionales sin ambigüedad (`si ... entonces ... sino_si ... sino ... fin_si`) y bucles controlados (`mientras ... hacer ... fin_mientras`).
+* **Primitivas Físicas:** `armar_motores()`, `desarmar_motores()`, `despegar()`, `aterrizar_seguro()`, `mover_a(x, y, z)`, `ascender_relativo()`, `leer_altitud()`, `leer_bateria()`, `distancia_obstaculo()`, `lectura_estable()`, `activar_retorno_base()`, `liberar_carga()`, `activar_baliza()`, `registrar_evento()`.
+
+### Programas Operativos Validados
+1. **`escenario_a_evasion.dsl`:** Patrulla autónoma continua con prioridad energética (si `bateria < 18.0%`, aborta y activa Retorno a Base `RTL`) y evasión vertical/vectorial ante obstáculos cercanos (`< 3.5 m`).
+2. **`escenario_b_entrega.dsl`:** Misión de entrega con doble validación de seguridad (pre-chequeo en tierra y reevaluación en ruta antes de `liberar_carga()`), ejecutando plan alternativo y desarmado seguro de motores ante condiciones adversas.
+
+---
+
+## 🛠️ Guía de Instalación, Compilación y Reproducción
+
+Clona el repositorio y accede al directorio del proyecto:
 ```bash
-# 1. Dependencias base (R y GNU time)
-sudo apt-get update && sudo apt-get install -y r-base python3 time
-
-# 2. Rust (rustup) y Mojo (pip)
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-pip install mojo
+git clone <URL_DEL_REPOSITORIO>
+cd Algorithm-Architects/TEMA2
 ```
 
-* **R** ([actividad_2_benchmarking/r/README.md](actividad_2_benchmarking/r/README.md)):
-  ```bash
-  /usr/bin/time -v Rscript actividad_2_benchmarking/r/benchmark.R 800000
-  ```
-* **Python** ([actividad_2_benchmarking/python/README.md](actividad_2_benchmarking/python/README.md)):
-  ```bash
-  /usr/bin/time -v python3 actividad_2_benchmarking/python/benchmark.py 800000
-  ```
-* **Rust** ([actividad_2_benchmarking/rust/README.md](actividad_2_benchmarking/rust/README.md)) — compilación optimizada (`opt-level = 3`, `lto = true`, `codegen-units = 1`):
-  ```bash
-  cd actividad_2_benchmarking/rust && cargo build --release
-  /usr/bin/time -v ./target/release/benchmark_primos 800000
-  ```
-* **Mojo** ([actividad_2_benchmarking/mojo/README.md](actividad_2_benchmarking/mojo/README.md)) — compilación a binario nativo:
-  ```bash
-  cd actividad_2_benchmarking/mojo && mojo build benchmark.mojo -o benchmark_mojo
-  /usr/bin/time -v ./benchmark_mojo 800000
-  ```
+### 1. Reproducir los Benchmarks (Actividad II)
 
-### Resumen de resultados empíricos (1 *warm-up* descartado + 5 corridas)
+#### 🦀 Rust (Compilación AOT optimizada)
+```bash
+cd "Actividad 2 Benchmarking/rust"
+cargo build --release
+./target/release/benchmark_primos 800000
+```
 
-| Lenguaje | Tiempo Promedio (ms) | Desv. Estándar (ms) | Memoria Pico RSS (MB) | *Speedup* vs. R |
-| :--- | :---: | :---: | :---: | :---: |
-| **R** (4.6.2) | 8972.47 | 1131.46 | 75.39 | 1.00x |
-| **Python** (3.13.18) | 3601.23 | 771.34 | 10.62 | 2.49x |
-| **Mojo** (1.2.0) | 110.31 | 7.15 | 8.88 | 81.34x |
-| **Rust** (1.100.1) | 84.70 | 0.88 | 1.88 | 105.93x |
+#### 🔥 Mojo (Compilación AOT vía MLIR/LLVM)
+```bash
+cd "Actividad 2 Benchmarking/mojo"
+mojo build benchmark.mojo -o benchmark_mojo
+./benchmark_mojo 800000
+```
 
-Ver análisis tabular completo y especificaciones técnicas en [actividad_2_benchmarking/resultados/tabla_comparativa.md](actividad_2_benchmarking/resultados/tabla_comparativa.md) y [actividad_2_benchmarking/resultados/hardware_specs.txt](actividad_2_benchmarking/resultados/hardware_specs.txt).
+#### 🐍 Python 3
+```bash
+cd "Actividad 2 Benchmarking/python"
+python3 benchmark.py 800000
+```
 
----
+#### 📊 GNU R
+```bash
+cd "Actividad 2 Benchmarking/r"
+Rscript benchmark.R 800000
+```
 
-## 📄 Documentos de Investigación (`docs/`)
-
-1. [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.md) — **Integrante 1** *(Disponible)*
-2. [02_estudio_morfosintactico.md](docs/02_estudio_morfosintactico.md) — **Integrante 3** *(Disponible)*
-3. [03_especificacion_dsl.md](docs/03_especificacion_dsl.md) — **Integrante 4** *(Disponible — DSL **DRONEX**, ver también [Actividad 3 DSL/README.md](Actividad%203%20DSL/README.md))*
-4. [informe_investigacion.pdf](docs/informe_investigacion.pdf) — **Integrante 1** *(Disponible — Edición final consolidada en formato APA con las Actividades I, II y III de los cuatro integrantes)*
+### 2. Ejecutar el Validador Léxico de `DRONEX` (Actividad III)
+Para comprobar la tokenización determinista de ambos escenarios operativos:
+```bash
+cd "Actividad 3 DSL"
+python validar_lexico.py
+```
 
 ---
 
-## ✅ Control de Actividades Realizadas
+## 📚 Referencias Bibliográficas
 
-### Integrante 1 — Alexander Fernández (Marco Teórico, Paradigmas, Redacción Central y Normas APA)
-* `[x]` Elaborar el marco teórico, matriz descriptiva y convergencia multiparadigma en [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.md) (Actividad I completa).
-* `[x]` Redactar Resumen Académico (≤ 300 palabras), Introducción, Conclusiones y Referencias Bibliográficas en formato APA 7ma edición.
-* `[x]` Consolidar y exportar la edición final de [informe_investigacion.pdf](docs/informe_investigacion.pdf) en formato APA (38 páginas).
-* `[x]` Incorporar los resultados empíricos de Benchmarking del Integrante 2, el estudio morfosintáctico del Integrante 3 y la especificación del DSL **DRONEX** del Integrante 4 en `informe_investigacion.pdf`.
-* `[x]` Documentar fundamento conceptual y actualizar el control de entregables en [README.md](README.md).
-
-### Integrante 2 — Joan Rodríguez (Benchmarking y Entorno Práctico de Lenguajes)
-* `[x]` Implementar el algoritmo de procesamiento intensivo, pruebas de rendimiento (ms / MB), especificaciones de hardware y guía de ejecución en `actividad_2_benchmarking/` y `README.md`.
-
-### Integrante 3 — Machalaxk Franco (Análisis Morfosintáctico y Discusión Técnica)
-* `[x]` Elaborar análisis morfológico/léxico, gramáticas EBNF, código comparativo (R, Python, Rust, Mojo), discusión técnica y referencias en [02_estudio_morfosintactico.md](docs/02_estudio_morfosintactico.md).
-
-### Integrante 4 — Erick Sumoza (Arquitecto del DSL DRONEX)
-* `[x]` Especificar alfabeto, catálogo de tokens, gramática BNF y escenarios operativos A y B del DSL **DRONEX** en [03_especificacion_dsl.md](docs/03_especificacion_dsl.md), [Actividad 3 DSL/README.md](Actividad%203%20DSL/README.md), [escenario_a_evasion.dsl](Actividad%203%20DSL/Programas/escenario_a_evasion.dsl) y [escenario_b_entrega.dsl](Actividad%203%20DSL/Programas/escenario_b_entrega.dsl).
-
----
-
-## ✒️ Autores (Algorithm Architects)
-
-* **Alexander Fernández** — C.I: 30.746.888 *(Integrante 1: Paradigmas, Marco Teórico, Redacción Central, Normas APA e Informe Consolidado)*
-* **Erick Sumoza** — C.I: 26.262.467 *(Integrante 4: Arquitecto del DSL DRONEX y Escenarios Operativos A y B)*
-* **Machalaxk Franco** — C.I: 30.365.867 *(Integrante 3: Análisis Morfosintáctico, Estudio Léxico y Discusión Técnica)*
-* **Joan Rodríguez** — C.I: 31.058.697 *(Integrante 2: Benchmarking y Entorno Práctico de Lenguajes)*
+* Aho, A. V., Lam, M. S., Sethi, R., & Ullman, J. D. (2006). *Compilers: Principles, techniques, and tools* (2nd ed.). Addison-Wesley.
+* Alfonseca Moreno, M., de la Cruz Echeandía, M., Ortega de la Puente, A., & Pulido Cañabate, E. (2006). *Compiladores e intérpretes: teoría y práctica*. Pearson Educación.
+* Hewitt, C., Bishop, P., & Steiger, R. (1973). A universal modular ACTOR formalism for artificial intelligence. *Proceedings of IJCAI'73*, 235–245.
+* Hughes, J. (1989). Why functional programming matters. *The Computer Journal*, *32*(2), 98–107.
+* Kowalski, R. A. (1974). Predicate logic as programming language. *Information Processing 74 (IFIP)*, 569–574.
+* Modular Inc. (2025). *Mojo documentation*. https://docs.modular.com/
+* Python Software Foundation. (2025). *The Python Language Reference*. https://docs.python.org/3/reference/
+* R Core Team. (2025). *The R Language Definition*. https://cran.r-project.org/doc/manuals/r-release/R-lang.html
+* Rust Project Developers. (2025). *The Rust Reference*. https://doc.rust-lang.org/reference/
+* Scott, M. L. (2016). *Programming language pragmatics* (4th ed.). Morgan Kaufmann.
+* Sebesta, R. W. (2019). *Concepts of programming languages* (12th ed.). Pearson.
