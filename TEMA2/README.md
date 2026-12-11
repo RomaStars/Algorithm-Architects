@@ -149,7 +149,7 @@ Ver análisis tabular completo y especificaciones técnicas en [actividad_2_benc
 ### Integrante 1 — Alexander Fernández (Marco Teórico, Paradigmas, Redacción Central y Normas APA)
 * `[x]` Elaborar el marco teórico, matriz descriptiva y convergencia multiparadigma en [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.md) (Actividad I completa).
 * `[x]` Redactar Resumen Académico (≤ 300 palabras), Introducción, Conclusiones y Referencias Bibliográficas en formato APA 7ma edición.
-* `[x]` Consolidar y exportar la edición final de [informe_investigacion.pdf](docs/informe_investigacion.pdf) en formato APA (36 páginas).
+* `[x]` Consolidar y exportar la edición final de [informe_investigacion.pdf](docs/informe_investigacion.pdf) en formato APA (38 páginas).
 * `[x]` Incorporar los resultados empíricos de Benchmarking del Integrante 2, el estudio morfosintáctico del Integrante 3 y la especificación del DSL **DRONEX** del Integrante 4 en `informe_investigacion.pdf`.
 * `[x]` Documentar fundamento conceptual y actualizar el control de entregables en [README.md](README.md).
 
