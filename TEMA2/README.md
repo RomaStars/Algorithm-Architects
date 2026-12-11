@@ -74,14 +74,64 @@ El documento [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.m
 
 ## 💻 Entornos, Compilación y Ejecución de Benchmarking (Actividad II — Integrante 2)
 
-> *Sección reservada para que el **Integrante 2** documente el algoritmo seleccionado, los requisitos de versión (`R`, `Python`, `Rust/Cargo`, `Mojo`), las especificaciones del hardware de prueba y los comandos exactos de compilación y ejecución reproducible.*
+### Algoritmo seleccionado y verificación de equivalencia
+Se implementó el algoritmo determinista **conteo y clasificación de números primos por división de prueba con checksum modular** (`MOD = 1000000007`) para `N = 800000` (pasado como argumento por línea de comandos para impedir *constant folding*). Las cuatro implementaciones comparten exactamente la misma lógica escalar sin librerías externas en C/NumPy e incluyen explícitamente **4 subprogramas** (`es_primo`, `calcular_peso_primo`, `ejecutar_benchmark`, `main`), **bucles** (`for` y `while`) y **condicionales** (`if / else if (elif) / else`), produciendo una salida **idéntica** en los cuatro lenguajes:
 
-* `[ ]` Especificar algoritmo de procesamiento intensivo y parámetros de entrada.
-* `[ ]` Documentar comandos de ejecución para `actividad_2_benchmarking/r/`.
-* `[ ]` Documentar comandos de ejecución para `actividad_2_benchmarking/python/`.
-* `[ ]` Documentar comandos de compilación (`cargo build --release`) y ejecución para `actividad_2_benchmarking/rust/`.
-* `[ ]` Documentar comandos de compilación y ejecución para `actividad_2_benchmarking/mojo/`.
-* `[ ]` Enlazar resultados finales en `actividad_2_benchmarking/resultados/tabla_comparativa.md`.
+```text
+limite: 800000
+primos_encontrados: 63951
+pares_gemelos: 6766
+checksum: 907243477
+```
+
+### Entorno unificado de pruebas y versiones
+Para garantizar paridad metodológica en milisegundos y consumo pico de memoria (*Max RSS* con `/usr/bin/time -v`), los cuatro lenguajes se compilaron y ejecutaron secuencialmente en el mismo entorno Linux (`Ubuntu 24.04.5 LTS`, kernel `6.6.159+ x86_64`, `Intel Xeon @ 2.20 GHz`, 1 núcleo / 2 hilos, `12 GiB` RAM — ver [hardware_specs.txt](actividad_2_benchmarking/resultados/hardware_specs.txt)):
+
+* **R:** `Rscript (R) version 4.6.2 (2026-10-29)`
+* **Python:** `Python 3.13.18` (CPython)
+* **Rust:** `rustc 1.100.1` / `cargo 1.100.1` (LLVM)
+* **Mojo:** `Mojo 1.2.0 (2016d0cd)` (MLIR + LLVM)
+
+### Instalación, compilación y ejecución reproducible (Ubuntu / Linux / WSL2 / Google Colab)
+
+```bash
+# 1. Dependencias base (R y GNU time)
+sudo apt-get update && sudo apt-get install -y r-base python3 time
+
+# 2. Rust (rustup) y Mojo (pip)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+pip install mojo
+```
+
+* **R** ([actividad_2_benchmarking/r/README.md](actividad_2_benchmarking/r/README.md)):
+  ```bash
+  /usr/bin/time -v Rscript actividad_2_benchmarking/r/benchmark.R 800000
+  ```
+* **Python** ([actividad_2_benchmarking/python/README.md](actividad_2_benchmarking/python/README.md)):
+  ```bash
+  /usr/bin/time -v python3 actividad_2_benchmarking/python/benchmark.py 800000
+  ```
+* **Rust** ([actividad_2_benchmarking/rust/README.md](actividad_2_benchmarking/rust/README.md)) — compilación optimizada (`opt-level = 3`, `lto = true`, `codegen-units = 1`):
+  ```bash
+  cd actividad_2_benchmarking/rust && cargo build --release
+  /usr/bin/time -v ./target/release/benchmark_primos 800000
+  ```
+* **Mojo** ([actividad_2_benchmarking/mojo/README.md](actividad_2_benchmarking/mojo/README.md)) — compilación a binario nativo:
+  ```bash
+  cd actividad_2_benchmarking/mojo && mojo build benchmark.mojo -o benchmark_mojo
+  /usr/bin/time -v ./benchmark_mojo 800000
+  ```
+
+### Resumen de resultados empíricos (1 *warm-up* descartado + 5 corridas)
+
+| Lenguaje | Tiempo Promedio (ms) | Desv. Estándar (ms) | Memoria Pico RSS (MB) | *Speedup* vs. R |
+| :--- | :---: | :---: | :---: | :---: |
+| **R** (4.6.2) | 8972.47 | 1131.46 | 75.39 | 1.00x |
+| **Python** (3.13.18) | 3601.23 | 771.34 | 10.62 | 2.49x |
+| **Mojo** (1.2.0) | 110.31 | 7.15 | 8.88 | 81.34x |
+| **Rust** (1.100.1) | 84.70 | 0.88 | 1.88 | 105.93x |
+
+Ver análisis tabular completo y especificaciones técnicas en [actividad_2_benchmarking/resultados/tabla_comparativa.md](actividad_2_benchmarking/resultados/tabla_comparativa.md) y [actividad_2_benchmarking/resultados/hardware_specs.txt](actividad_2_benchmarking/resultados/hardware_specs.txt).
 
 ---
 
@@ -104,7 +154,7 @@ El documento [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.m
 * `[ ]` Incorporar los resultados empíricos finales de Benchmarking del Integrante 2 en la edición final de `informe_investigacion.pdf`.
 
 ### Integrante 2 — Joan Rodríguez (Benchmarking y Entorno Práctico de Lenguajes)
-* `[ ]` Implementar el algoritmo de procesamiento intensivo, pruebas de rendimiento (ms / MB), especificaciones de hardware y guía de ejecución en `actividad_2_benchmarking/` y `README.md`.
+* `[x]` Implementar el algoritmo de procesamiento intensivo, pruebas de rendimiento (ms / MB), especificaciones de hardware y guía de ejecución en `actividad_2_benchmarking/` y `README.md`.
 
 ### Integrante 3 — Machalaxk Franco (Análisis Morfosintáctico y Discusión Técnica)
 * `[x]` Elaborar análisis morfológico/léxico, gramáticas EBNF, código comparativo (R, Python, Rust, Mojo), discusión técnica y referencias en [02_estudio_morfosintactico.md](docs/02_estudio_morfosintactico.md).
@@ -119,4 +169,4 @@ El documento [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.m
 * **Alexander Fernández** — C.I: 30.746.888 *(Integrante 1: Paradigmas, Marco Teórico, Redacción Central, Normas APA e Informe Consolidado)*
 * **Erick Sumoza** — C.I: 26.262.467 *(Integrante 4: Arquitecto del DSL DRONEX y Escenarios Operativos A y B)*
 * **Machalaxk Franco** — C.I: 30.365.867 *(Integrante 3: Análisis Morfosintáctico, Estudio Léxico y Discusión Técnica)*
-* **Joan Rodríguez** — C.I: 31.058.697 *(Integrante 2: Benchmarking y Entorno Práctico de Lenguajes — Pendiente por integrar)*
+* **Joan Rodríguez** — C.I: 31.058.697 *(Integrante 2: Benchmarking y Entorno Práctico de Lenguajes)*
