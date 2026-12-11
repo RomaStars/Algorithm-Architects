@@ -1,0 +1,20 @@
+# binarios compilados y artefactos de compilacion
+actividad_2_benchmarking/rust/target/
+actividad_2_benchmarking/mojo/benchmark_mojo
+*.exe
+*.out
+*.o
+*.so
+
+# caches y temporales de python y r
+__pycache__/
+*.py[cod]
+.Rhistory
+.RData
+.Rproj.user/
+
+# temporales del sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
