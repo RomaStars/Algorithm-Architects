@@ -70,12 +70,10 @@ TEMA2/
 │       └── tabla_comparativa.md           # Métricas empíricas, desviación estándar y análisis
 │
 ├── Actividad 3 DSL/
-│   ├── Especificaciones/
-│   │   ├── reglas_lexicas_tokens.md       # Alfabeto, reglas de desambiguación y tabla de tokens
-│   │   └── gramatica_sintaxis.md          # Gramática formal BNF/EBNF y precedencia de operadores
 │   ├── Programas/
 │   │   ├── escenario_a_evasion.dsl        # Misión de patrulla con evasión y batería crítica (RTL)
 │   │   └── escenario_b_entrega.dsl        # Misión de entrega con pre-chequeo y plan alternativo
+|   ├── validar_lexico.py                  # Validador rapido de los escenarios en dsl
 │   ├── README.md                          # Documentación técnica del DSL DRONEX
 │
 ├── Informe Tema II Algorithm Architects.pdf # Documento final de investigación (Normas APA)

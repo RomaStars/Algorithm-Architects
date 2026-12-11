@@ -5,7 +5,7 @@
 
 ## Introducción
 
-Este documento reúne la especificación léxica, el catálogo de tokens y la gramática formal en notación BNF de **DRONEX**, un Lenguaje de Dominio Específico (DSL) imperativo-reactivo diseñado para especificar misiones de vuelo autónomo y supervisión mediante Interfaz Hombre-Máquina (HMI) sobre sistemas ciberfísicos de drones multirotor. Su propósito es ofrecer una abstracción segura y explícita sobre los subsistemas del *flight controller* (propulsión BLDC, telemetría IMU/GNSS/LiDAR, gestión de batería LiPo, sensores de proximidad y carga útil), sirviendo como referencia técnica para la actividad y los programas de ejemplo del lenguaje.
+Este documento reúne la especificación léxica, el catálogo de tokens, la gramática formal en notación BNF y las instrucciones de validación léxica de **DRONEX**, un Lenguaje de Dominio Específico (DSL) imperativo-reactivo diseñado para especificar misiones de vuelo autónomo y supervisión mediante Interfaz Hombre-Máquina (HMI) sobre sistemas ciberfísicos de drones multirotor. Su propósito es ofrecer una abstracción segura y explícita sobre los subsistemas del *flight controller* (propulsión BLDC, telemetría IMU/GNSS/LiDAR, gestión de batería LiPo, sensores de proximidad y carga útil), sirviendo como referencia técnica para la actividad y los programas de ejemplo del lenguaje.
 
 ---
 
@@ -54,7 +54,7 @@ Este documento reúne la especificación léxica, el catálogo de tokens y la gr
 | `TK_HACER` | `hacer` | Introduce el cuerpo del bucle `mientras` |
 | `TK_FIN_MIENTRAS` | `fin_mientras` | Delimitador de cierre explícito del bucle |
 | `TK_BOOL_TRUE` | `verdadero` | Literal booleano verdadero |
-| `TK_BOOL_FALSE` | `falso` | Literal booleano falso
+| `TK_BOOL_FALSE` | `falso` | Literal booleano falso |
 
 #### 4.2 Palabras clave de primitivas físicas y telemetría
 
@@ -73,7 +73,7 @@ Este documento reúne la especificación léxica, el catálogo de tokens y la gr
 | `TK_RTL` | `activar_retorno_base` | Activa el modo de retorno automático a la base (RTL) |
 | `TK_LIBERAR_CARGA` | `liberar_carga` | Acciona el mecanismo de liberación de carga útil |
 | `TK_ACTIVAR_BALIZA` | `activar_baliza` | Enciende la baliza de señalización/emergencia |
-| `TK_REGISTRAR` | `registrar_evento` | Envía un mensaje de auditoría/telemetría a la HMI
+| `TK_REGISTRAR` | `registrar_evento` | Envía un mensaje de auditoría/telemetría a la HMI |
 
 #### 4.3 Identificadores y literales
 
@@ -83,7 +83,7 @@ Este documento reúne la especificación léxica, el catálogo de tokens y la gr
 | `TK_NUM_DECIMAL` | `[0-9]+\.[0-9]+([eE][+-]?[0-9]+)?(m\|%)?` | `3.5`, `18.0`, `120.5`, `10.0m`, `25.0%` |
 | `TK_NUM_ENTERO` | `[0-9]+(m\|%)?` | `0`, `18`, `100`, `15m`, `20%` |
 | `TK_CADENA` | `"([^"\\\r\n]|\\.)*"` | `"Bateria critica: activando RTL"`, `"Entrega completada"` |
-| `TK_BOOL` | `verdadero\|falso` | `verdadero`, `falso`
+| `TK_BOOL` | `verdadero\|falso` | `verdadero`, `falso` |
 
 #### 4.4 Operadores y delimitadores
 
@@ -93,7 +93,7 @@ Este documento reúne la especificación léxica, el catálogo de tokens y la gr
 | Aritméticos | `TK_MAS`, `TK_MENOS`, `TK_MULT`, `TK_DIV` | `+`, `-`, `*`, `/` |
 | Relacionales | `TK_MENOR`, `TK_MENOR_IG`, `TK_MAYOR`, `TK_MAYOR_IG`, `TK_IGUAL`, `TK_DISTINTO` | `<`, `<=`, `>`, `>=`, `==`, `!=` |
 | Lógicos | `TK_Y_LOG`, `TK_O_LOG`, `TK_NO_LOG` | `&&`, `||`, `!` |
-| Delimitadores | `TK_LPAR`, `TK_RPAR`, `TK_LLAVE_IZQ`, `TK_LLAVE_DER`, `TK_COMA`, `TK_PYC` | `(`, `)`, `{`, `}`, `,`, `;`
+| Delimitadores | `TK_LPAR`, `TK_RPAR`, `TK_LLAVE_IZQ`, `TK_LLAVE_DER`, `TK_COMA`, `TK_PYC` | `(`, `)`, `{`, `}`, `,`, `;` |
 
 ---
 
@@ -178,3 +178,59 @@ Sea $G = (V_N, V_T, P, S)$ la gramática formal de **DRONEX**, donde $S = \langl
                       | <ID>
                       | <llamada_primitiva>
                       | "(" <expresion> ")"
+```
+
+---
+
+## Parte III: Validación Léxica de Programas (`validar_lexico.py`)
+
+El directorio de la **Actividad III** incluye el script `validar_lexico.py`, un analizador léxico de verificación implementado en Python estándar (sin dependencias externas) que comprueba que los programas escritos en **DRONEX** cumplan estrictamente con las expresiones regulares, el principio de coincidencia más larga (*maximal munch*) y la tabla de palabras reservadas y primitivas definidas en la Parte I.
+
+### 1. Requisitos y Estructura Esperada
+
+* **Intérprete:** Python 3.8 o superior.
+* **Ubicación relativa de archivos:** El script debe ejecutarse desde la carpeta raíz de la Actividad III (`Actividad 3 DSL/`), donde se encuentran el validador y la subcarpeta `Programas/`:
+
+```text
+Actividad 3 DSL/
+├── README.md
+├── validar_lexico.py
+└── Programas/
+    ├── escenario_a_evasion.dsl
+    └── escenario_b_entrega.dsl
+```
+
+### 2. Instrucciones de Ejecución
+
+1. Abre una terminal (PowerShell, CMD, Bash o la terminal integrada de VS Code) y ubícate dentro de la carpeta de la **Actividad III**:
+
+```bash
+cd "Actividad 3 DSL"
+```
+
+2. Verifica que Python esté disponible en tu entorno:
+
+```bash
+python --version
+```
+
+3. Ejecuta el validador léxico:
+
+```bash
+python validar_lexico.py
+```
+
+*(En entornos Linux o macOS donde el comando sea `python3`, ejecuta `python3 validar_lexico.py`).*
+
+### 3. Interpretación de Resultados
+
+* **Validación exitosa:** El script recorre secuencialmente los archivos `Programas/escenario_a_evasion.dsl` y `Programas/escenario_b_entrega.dsl`, descarta espacios en blanco y comentarios (`//` y `/* ... */`), clasifica cada lexema (`KEYWORD`, `TK_ID`, literales, operadores y delimitadores) e imprime el conteo total de tokens válidos reconocidos:
+
+```text
+Programas/escenario_a_evasion.dsl: OK (126 tokens reconocidos)
+Programas/escenario_b_entrega.dsl: OK (162 tokens reconocidos)
+```
+
+* **Detección de errores léxicos:** Si algún programa contiene un carácter fuera del alfabeto $\Sigma$ o un lexema mal formado (por ejemplo, una cadena sin cerrar o un símbolo inválido), el analizador detiene la ejecución y lanza una excepción `SyntaxError` indicando el archivo y el fragmento exacto donde ocurrió el fallo.
+
+> **Nota:** `validar_lexico.py` verifica la validez **léxica** (nivel regular / Tipo 3 de Chomsky) de los programas `.dsl`. Para validar nuevos archivos de prueba, basta con agregar sus rutas a la lista de inspección dentro de `validar_lexico.py`.
