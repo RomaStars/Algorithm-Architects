@@ -140,7 +140,7 @@ Ver análisis tabular completo y especificaciones técnicas en [actividad_2_benc
 1. [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.md) — **Integrante 1** *(Disponible)*
 2. [02_estudio_morfosintactico.md](docs/02_estudio_morfosintactico.md) — **Integrante 3** *(Disponible)*
 3. [03_especificacion_dsl.md](docs/03_especificacion_dsl.md) — **Integrante 4** *(Disponible — DSL **DRONEX**, ver también [Actividad 3 DSL/README.md](Actividad%203%20DSL/README.md))*
-4. [informe_investigacion.pdf](docs/informe_investigacion.pdf) — **Integrante 1** *(Disponible — Consolidado en formato APA con Actividades I, II-Morfosintaxis y III; pendiente únicamente integrar resultados empíricos de Benchmarking del Integrante 2)*
+4. [informe_investigacion.pdf](docs/informe_investigacion.pdf) — **Integrante 1** *(Disponible — Edición final consolidada en formato APA con las Actividades I, II y III de los cuatro integrantes)*
 
 ---
 
@@ -149,9 +149,9 @@ Ver análisis tabular completo y especificaciones técnicas en [actividad_2_benc
 ### Integrante 1 — Alexander Fernández (Marco Teórico, Paradigmas, Redacción Central y Normas APA)
 * `[x]` Elaborar el marco teórico, matriz descriptiva y convergencia multiparadigma en [01_marco_teorico_paradigmas.md](docs/01_marco_teorico_paradigmas.md) (Actividad I completa).
 * `[x]` Redactar Resumen Académico (≤ 300 palabras), Introducción, Conclusiones y Referencias Bibliográficas en formato APA 7ma edición.
-* `[x]` Consolidar y exportar [informe_investigacion.pdf](docs/informe_investigacion.pdf) usando la plantilla `Informe.docx`, integrando las secciones de los Integrantes 1, 3 y 4.
+* `[x]` Consolidar y exportar la edición final de [informe_investigacion.pdf](docs/informe_investigacion.pdf) en formato APA (36 páginas).
+* `[x]` Incorporar los resultados empíricos de Benchmarking del Integrante 2, el estudio morfosintáctico del Integrante 3 y la especificación del DSL **DRONEX** del Integrante 4 en `informe_investigacion.pdf`.
 * `[x]` Documentar fundamento conceptual y actualizar el control de entregables en [README.md](README.md).
-* `[ ]` Incorporar los resultados empíricos finales de Benchmarking del Integrante 2 en la edición final de `informe_investigacion.pdf`.
 
 ### Integrante 2 — Joan Rodríguez (Benchmarking y Entorno Práctico de Lenguajes)
 * `[x]` Implementar el algoritmo de procesamiento intensivo, pruebas de rendimiento (ms / MB), especificaciones de hardware y guía de ejecución en `actividad_2_benchmarking/` y `README.md`.
